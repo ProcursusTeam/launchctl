@@ -47,7 +47,7 @@ enter_rem_cmd(xpc_object_t *msg, int argc, char **argv, char **envp, char **appl
 	int ret = ENOTSUP;
 
 #ifdef HAVE_LAUNCH_USERSPACE_REBOOT_WITH_PURPOSE
-	if (__builtin_available(macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, *))
+	if (__builtin_available(macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, bridgeOS 9.0, *))
 		ret = launch_userspace_reboot_with_purpose(4);
 #endif
 
@@ -63,7 +63,7 @@ enter_rem_dev_cmd(xpc_object_t *msg, int argc, char **argv, char **envp, char **
 	int ret = ENOTSUP;
 
 #ifdef HAVE_LAUNCH_USERSPACE_REBOOT_WITH_PURPOSE
-	if (__builtin_available(macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, *))
+	if (__builtin_available(macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, bridgeOS 9.0, *))
 		ret = launch_userspace_reboot_with_purpose(5);
 #endif
 

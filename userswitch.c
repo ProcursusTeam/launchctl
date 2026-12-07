@@ -48,9 +48,9 @@ userswitch_cmd(xpc_object_t *msg, int argc, char **argv, char **envp, char **app
 	int ret = ENOTSUP;
 
 #ifdef HAVE_LAUNCH_ACTIVE_USER_SWITCH
-	if (__builtin_available(macOS 16.0, iOS 19.0, tvOS 19.0, watchOS 12.0, *)) {
+	if (__builtin_available(macOS 16.0, iOS 19.0, tvOS 19.0, watchOS 12.0, bridgeOS 10.0, *)) {
 		/* The code is like this because __builtin_available cannot be combined with other operators */
-	} else if (__builtin_available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)) {
+	} else if (__builtin_available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, bridgeOS 6.0, *)) {
 		long olduid = 0, newuid = 0;
 
 		olduid = strtol(argv[1], NULL, 0);

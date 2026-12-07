@@ -70,7 +70,7 @@ launchctl_send_xpc_to_launchd(uint64_t routine, xpc_object_t msg, xpc_object_t *
 	int ret = 0;
 
 #ifdef HAVE__XPC_PIPE_INTERFACE_ROUTINE
-	if (__builtin_available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)) {
+	if (__builtin_available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, bridgeOS 6.0, *)) {
 		ret = _xpc_pipe_interface_routine(bootstrap_pipe, 0, msg, reply, 0);
 	} else 
 #endif
@@ -133,7 +133,7 @@ launchctl_xpc_object_print(xpc_object_t in, const char *name, int level)
 void
 launchctl_setup_xpc_dict(xpc_object_t dict)
 {
-	if (__builtin_available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)) {
+	if (__builtin_available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, bridgeOS 6.0, *)) {
 		xpc_dictionary_set_uint64(dict, "type", 7);
 	} else {
 		xpc_dictionary_set_uint64(dict, "type", 1);
@@ -183,7 +183,7 @@ launchctl_setup_xpc_dict_for_service_name(char *servicetarget, xpc_object_t dict
 			}
 #ifdef HAVE_XPC_USER_SESSIONS_ENABLED
 #	ifdef HAVE_XPC_USER_SESSIONS_GET_FOREGROUND_UID
-			if (__builtin_available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, *)) {
+			if (__builtin_available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, bridgeOS 7.0, *)) {
 				if (xpc_user_sessions_enabled() &&
 				    launchctl_test_xpc_send(1, handle, split[1]) == false) {
 					uint64_t fguid = xpc_user_sessions_get_foreground_uid(0);
@@ -206,7 +206,7 @@ launchctl_setup_xpc_dict_for_service_name(char *servicetarget, xpc_object_t dict
 		if (split[1] != NULL && strcmp(split[1], "foreground") == 0) {
 #ifdef HAVE_XPC_USER_SESSIONS_ENABLED
 #	ifdef HAVE_XPC_USER_SESSIONS_GET_FOREGROUND_UID
-			if (__builtin_available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, *)) {
+			if (__builtin_available(macOS 13.0, iOS 16.0, tvOS 16.0, watchOS 9.0, bridgeOS 7.0, *)) {
 				if (xpc_user_sessions_enabled() == 0) {
 					fprintf(stderr,
 					    "user/foreground/ specifier is not supported on this platform\n");
