@@ -33,6 +33,12 @@
 #include "launchctl.h"
 #include "xpc_private.h"
 
+#ifdef HAVE_CONFIG_H
+#   include <config.h>
+#else
+#define HAVE_LAUNCH_ACTIVE_USER_SWITCH 1
+#endif
+
 int
 userswitch_cmd(xpc_object_t *msg, int argc, char **argv, char **envp, char **apple)
 {
@@ -41,6 +47,7 @@ userswitch_cmd(xpc_object_t *msg, int argc, char **argv, char **envp, char **app
 
 	int ret = ENOTSUP;
 
+#ifdef HAVE_LAUNCH_ACTIVE_USER_SWITCH
 	if (__builtin_available(macOS 16.0, iOS 19.0, tvOS 19.0, watchOS 12.0, bridgeOS 10.0, *)) {
 		/* The code is like this because __builtin_available cannot be combined with other operators */
 	} else if (__builtin_available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, bridgeOS 6.0, *)) {
@@ -54,6 +61,7 @@ userswitch_cmd(xpc_object_t *msg, int argc, char **argv, char **envp, char **app
 		ret = launch_active_user_switch(olduid, newuid);
 #pragma clang diagnostic pop
 	}
+#endif
 
 	if (ret != 0) {
 		fprintf(stderr, "Failed to perform a user switch: %d: %s\n", ret, xpc_strerror(ret));
