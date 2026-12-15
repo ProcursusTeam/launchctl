@@ -52,6 +52,10 @@
 #endif
 // clang-format on
 
+#ifndef __API_AVAILABLE
+#define __API_AVAILABLE(a)
+#endif
+
 enum {
 	XPC_ROUTINE_KICKSTART_SERVICE = 702,
 	XPC_ROUTINE_ATTACH_SERVICE = 703,
@@ -88,8 +92,7 @@ XPC_EXPORT XPC_WARN_RESULT XPC_NONNULL1 XPC_NONNULL3 XPC_NONNULL4 int _xpc_pipe_
     uint64_t routine, xpc_object_t message, xpc_object_t XPC_GIVES_REFERENCE *reply, uint64_t flags)
     __API_AVAILABLE(ios(15.0), tvos(15.0), watchos(8.0), bridgeos(6.0));
 
-int __attribute__((weak_import, weak)) launch_active_user_switch(long, long)
-    API_DEPRECATED("No longer exist", ios(15.0, 19.0), tvos(15.0, 19.0), watchos(8.0, 12.0), bridgeos(6.0, 10.0));
+int __attribute__((weak_import, weak)) launch_active_user_switch(long, long);
 
 int64_t xpc_user_sessions_enabled(void) __API_AVAILABLE(ios(16.0), tvos(16.0), watchos(9.0), bridgeos(7.0));
 uint64_t xpc_user_sessions_get_foreground_uid(uint64_t)
