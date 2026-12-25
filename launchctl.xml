@@ -34,6 +34,8 @@
 	<true/>
 	<key>com.apple.private.xpc.launchd.service-hold</key>
 	<true/>
+	<key>com.apple.private.xpc.launchd.system-job-bootstrap</key>
+	<true/>
 	<key>com.apple.private.xpc.launchd.userspace-reboot</key>
 	<true/>
 	<key>com.apple.private.xpc.persona-creator</key>
